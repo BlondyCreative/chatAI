@@ -1,0 +1,379 @@
+.sidebar {
+  width: 260px;
+  background: #f8f8f8;
+  color: #1b1b1b;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #ddd;
+}
+
+@font-face {
+  font-family: "SemiBold";
+  src: url("./assets/fonts/OpenSans-SemiBold.ttf") format("ttf");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Regular";
+  src: url("./assets/fonts/Roboto_Condensed-Regular.ttf") format("ttf");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "BricolageG";
+  src: url("./assets/fonts/BricolageGrotesque_24pt-Regular.ttf") format("ttf");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "BricolageR";
+  src: url("./assets/fonts/BricolageGrotesque_48pt-Regular.ttf") format("ttf");
+  font-weight: 600;
+}
+/* + New Chat button */
+.new-chat-btn {
+  width: 100%;
+  background: #fff;
+  color: #252525;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.new-chat-btn:hover {
+  background: #f2f2f2;
+}
+
+/* Sidebar section titles */
+.sidebar-title {
+  margin-top: 28px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #212121;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-family: "BricolageR", sans-serif;
+}
+
+/* Chat History list */
+.history-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Each chat preview */
+.history-item {
+  padding: 10px 8px;
+  background: #1e1e1e;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+  border: 1px solid #ddd;
+}
+
+.history-item:hover {
+  background: #131313;
+}
+
+.history-preview {
+  font-family: "BricolageR", sans-serif;
+  font-size: 14px;
+  color: #ececec;
+  line-height: 1.3;
+}
+
+/* Empty state */
+.empty-history {
+  color: #1b1b1b;
+  font-size: 14px;
+  padding: 10px 0;
+}
+
+/* Bottom settings icon */
+.sidebar-lower {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.nav-icon {
+  font-size: 22px;
+  cursor: pointer;
+  color: #555;
+  transition: 0.2s;
+}
+
+.nav-icon:hover {
+  color: #000;
+}
+
+/* ========== MAIN LAYOUT ========== */
+.full-screen-app {
+  display: flex;
+  height: 100vh;
+  background: #fdfdfd;
+}
+
+.main-viewport {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ========== HERO PAGE ========== */
+.hero-wrapper {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 220px;
+}
+
+.hero-content {
+  text-align: center;
+  color: #1b1b1b;
+}
+
+.hero-title {
+  font-size: 37px; /* larger title */
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.hero-subtitle {
+  font-size: 19px; /* larger subtitle */
+  margin-top: 4px;
+  color: #202020;
+}
+
+.highlight {
+  color: #0868c8;
+  font-weight: 600;
+}
+
+/* ⭐ HERO INPUT BAR (MASTER STYLE) */
+.hero-input-bar {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  background: #fdfdfd;
+  border: 1px solid #262626;
+  border-radius: 12px;
+  padding: 2px 14px;
+  width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #1b1b1b;
+  font-size: 16px;
+}
+
+.hero-send-btn {
+  background: #016edc;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 18px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* ========== CHAT PAGE ========== */
+.chat-wrapper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-window {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 30px;
+}
+
+/* Chat bubbles */
+.bubble-row {
+  display: flex;
+  margin-bottom: 12px;
+}
+
+.bubble-row.user {
+  justify-content: flex-end;
+  font-family: "BricolageR", sans-serif;
+  font-weight: 500;
+}
+
+.bubble-row.assistant {
+  justify-content: flex-start;
+  font-family: "BricolageR", sans-serif;
+  font-weight: 500;
+}
+
+.bubble {
+  max-width: 90%;
+  padding: 12px 25px;
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 18px;
+}
+
+.user .bubble {
+  background: #232323;
+  color: #fff;
+  font-family: "BricolageR", sans-serif;
+}
+
+.assistant .bubble {
+  background: #eaeaea;
+  color: #1b1b1b;
+  font-family: "BricolageR", sans-serif;
+}
+
+/* Typing dots */
+.typing-bubble {
+  background: #eaeaea;
+  padding: 10px 14px;
+  border-radius: 12px;
+  display: flex;
+  gap: 4px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background: #777;
+  border-radius: 50%;
+  animation: blink 1.4s infinite;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.2;
+  }
+}
+
+/* ⭐ CHAT INPUT BAR — IDENTICAL TO HERO INPUT BUT AT BOTTOM */
+.input-bar-shared {
+  display: flex;
+  align-items: center;
+  background: #fdfdfd;
+  border: 1px solid #262626;
+  border-radius: 14px;
+  padding: 14px 18px;
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* ⭐ HERO INPUT (centered, large, full-screen friendly) */
+.hero-input-bar {
+  width: 650px; /* bigger input bar */
+  max-width: 90%; /* responsive */
+  margin: 40px auto 0 auto; /* centered */
+}
+
+.hero-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 18px; /* larger text */
+  color: #1b1b1b;
+  padding: 10px 33px;
+}
+
+.hero-send-btn {
+  background: #016edc;
+  color: #ffffff;
+  padding: 10px 22px; /* bigger button */
+  border-radius: 17px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ⭐ CHAT INPUT (bottom, same size as hero) */
+.chat-input-wrapper {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  background: #fcfcfc;
+  padding: 34px 22px; /* more spacing */
+  border-top: 1px solid #ddd;
+}
+
+.chat-input-bar {
+  width: 100%;
+  max-width: 900px; /* centered wide input */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.chat-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 18px; /* same size as hero */
+  color: #1b1b1b;
+}
+
+.chat-send-btn {
+  background: #0079f1;
+  color: #ffffff;
+  padding: 10px 22px; /* same as hero */
+  border-radius: 18px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+
+  font-weight: 600;
+}
+
+.chat-send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Wand icon */
+.wand-icon {
+  font-size: 20px;
+  opacity: 0.8;
+}
+.hero-logo {
+  width: 155px; /* adjust size */
+  height: auto;
+  margin-bottom: 20px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
